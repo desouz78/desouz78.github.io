@@ -8,7 +8,7 @@ if (!viewport || !shell || !anchor) throw new Error("Instrument elements not fou
 const projects = [
   { channel: "CH 01 / AUDIO", name: "Speech Enhancement Lab", description: ["Speech processing, enhancement and", "experiments with pretrained models."], status: "PUBLIC REPOSITORY", url: "https://github.com/desouz78/speech-enhancement-lab" },
   { channel: "CH 02 / DATA NETWORKS", name: "Brazilian Rural Connectivity", description: ["Graph-based analysis of connectivity", "across Brazilian rural schools."], status: "PUBLIC REPOSITORY", url: "https://github.com/desouz78/Final-Project---Big-Data-Tools-and-Techniques" },
-  { channel: "CH 03 / RESEARCH", name: "Wireless Sensing & Simulation", description: ["Ongoing research and simulations.", "Source code is not publicly available."], status: "PRIVATE / IN PROGRESS", url: "" },
+  { channel: "CH 03 / VOICE ANALYSIS", name: "Dysphonic Voice Analysis", description: ["Undergraduate thesis on voice spectrograms", "and U-Net-based segmentation at UFSJ."], status: "PUBLIC REPOSITORY", url: "https://github.com/desouz78/dysphonic-voice-analysis" },
   { channel: "CH 04 / COMPUTER VISION", name: "Eigenfaces & Fisherfaces", description: ["Face reconstruction and identification", "using PCA and LDA."], status: "PUBLIC REPOSITORY", url: "https://github.com/desouz78/face-recognition-eigenfaces-fisherfaces" }
 ];
 
@@ -238,7 +238,7 @@ function drawDisplay() {
       text(p.url ? "PUBLIC" : "STANDBY", x+w-139, y+38, "20px monospace", p.url ? green : muted);
       if (i === 0) waveform(x+30,y+76,w-60,132,0);
       else if (i === 1) network(x+30,y+76,w-60,132);
-      else if (i === 2) text("RESEARCH IN PROGRESS", x+95, y+166, "24px monospace", "#66839a");
+      else if (i === 2) text("STFT  /  U-NET  /  VOICE ANALYSIS", x+95, y+166, "23px monospace", "#85b8cf");
       else text("PCA + LDA / CLASSIFICATION", x+95, y+166, "24px monospace", "#85b8cf");
       text(p.name, x+24, y+272, "bold 30px Arial", white);
       text("SELECT TO EXPLORE  >", x+24, y+316, "21px monospace", orange);
@@ -252,6 +252,11 @@ function drawDisplay() {
     text(p.name, 65, 201, "bold 54px Arial", white);
     text(p.status, 69, 260, "27px monospace", p.url ? green : muted);
     if (selected < 2) { waveform(70,310,1240,255,selected); if (selected === 1) network(70,340,1240,200); }
+    else if (selected === 2) {
+      text("STFT  |  SPECTROGRAM PREPROCESSING", 100, 370, "29px monospace", orange);
+      text("U-NET |  SPECTROGRAM SEGMENTATION", 100, 435, "29px monospace", green);
+      text("FINDING  |  OVERFITTING OBSERVED", 100, 500, "26px monospace", muted);
+    }
     else if (selected === 3) {
       text("EIGENFACES  |  50 FEATURES  |  95.71% ACCURACY", 100, 390, "27px monospace", orange);
       text("FISHERFACES |  34 FEATURES  |  95.71% ACCURACY", 100, 455, "27px monospace", green);
