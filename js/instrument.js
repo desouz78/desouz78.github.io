@@ -9,7 +9,7 @@ const projects = [
   { channel: "CH 01 / AUDIO", name: "Speech Enhancement Lab", description: ["Speech processing, enhancement and", "experiments with pretrained models."], status: "PUBLIC REPOSITORY", url: "https://github.com/desouz78/speech-enhancement-lab" },
   { channel: "CH 02 / DATA NETWORKS", name: "Brazilian Rural Connectivity", description: ["Graph-based analysis of connectivity", "across Brazilian rural schools."], status: "PUBLIC REPOSITORY", url: "https://github.com/desouz78/Final-Project---Big-Data-Tools-and-Techniques" },
   { channel: "CH 03 / RESEARCH", name: "Wireless Sensing & Simulation", description: ["Ongoing research and simulations.", "Source code is not publicly available."], status: "PRIVATE / IN PROGRESS", url: "" },
-  { channel: "CH 04 / STANDBY", name: "Still on the Workbench", description: ["A channel reserved for experiments", "worth sharing in the future."], status: "AWAITING INPUT", url: "" }
+  { channel: "CH 04 / COMPUTER VISION", name: "Eigenfaces & Fisherfaces", description: ["Face reconstruction and identification", "using PCA and LDA."], status: "PUBLIC REPOSITORY", url: "https://github.com/desouz78/face-recognition-eigenfaces-fisherfaces" }
 ];
 
 /* =========================================
@@ -235,10 +235,11 @@ function drawDisplay() {
       const x = 20 + (i % 2) * 705, y = 73 + Math.floor(i/2) * 373, w = 694, h = 355;
       grid(x, y, w, h); ctx.strokeStyle = "#3e627c"; ctx.lineWidth = 3; ctx.strokeRect(x, y, w, h);
       text(p.channel, x+24, y+38, "21px monospace", muted);
-      text(i < 2 ? "PUBLIC" : "STANDBY", x+w-139, y+38, "20px monospace", i < 2 ? green : muted);
+      text(p.url ? "PUBLIC" : "STANDBY", x+w-139, y+38, "20px monospace", p.url ? green : muted);
       if (i === 0) waveform(x+30,y+76,w-60,132,0);
       else if (i === 1) network(x+30,y+76,w-60,132);
-      else text(i === 2 ? "RESEARCH IN PROGRESS" : "AWAITING NEW EXPERIMENT", x+95, y+166, "24px monospace", "#66839a");
+      else if (i === 2) text("RESEARCH IN PROGRESS", x+95, y+166, "24px monospace", "#66839a");
+      else text("PCA + LDA / CLASSIFICATION", x+95, y+166, "24px monospace", "#85b8cf");
       text(p.name, x+24, y+272, "bold 30px Arial", white);
       text("SELECT TO EXPLORE  >", x+24, y+316, "21px monospace", orange);
     });
@@ -251,6 +252,10 @@ function drawDisplay() {
     text(p.name, 65, 201, "bold 54px Arial", white);
     text(p.status, 69, 260, "27px monospace", p.url ? green : muted);
     if (selected < 2) { waveform(70,310,1240,255,selected); if (selected === 1) network(70,340,1240,200); }
+    else if (selected === 3) {
+      text("EIGENFACES  |  50 FEATURES  |  95.71% ACCURACY", 100, 390, "27px monospace", orange);
+      text("FISHERFACES |  34 FEATURES  |  95.71% ACCURACY", 100, 455, "27px monospace", green);
+    }
     else text("NO PUBLIC MEASUREMENTS AVAILABLE", 110, 455, "32px monospace", muted);
     line(60,600,1380,600);
     p.description.forEach((s,i) => text(s, 76, 661+i*42, "32px Arial", white));
