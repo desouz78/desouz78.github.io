@@ -1,3 +1,4 @@
+
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js";
 
 const viewport = document.getElementById("instrument-scene");
@@ -66,7 +67,6 @@ function box(w, h, d, x, y, z, material, rounded = 0) {
   model.add(mesh);
   return mesh;
 }
-
 function cylinder(radius, depth, x, y, z, material, segments = 32) {
   const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, depth, segments), material);
   mesh.rotation.x = Math.PI / 2;
@@ -74,14 +74,12 @@ function cylinder(radius, depth, x, y, z, material, segments = 32) {
   model.add(mesh);
   return mesh;
 }
-
 function ring(radius, tube, x, y, z, material) {
   const mesh = new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 8, 48), material);
   mesh.position.set(x, y, z);
   model.add(mesh);
   return mesh;
 }
-
 function label(text, x, y, width, color = "#c6d4e3", font = 34) {
   const canvas = document.createElement("canvas"); canvas.width = 1024; canvas.height = 128;
   const ctx = canvas.getContext("2d"); ctx.clearRect(0, 0, 1024, 128);
@@ -155,6 +153,7 @@ cylinder(0.18, 0.22, -4.86, -2.49, 1.56, dark);
 cylinder(0.055, 0.24, -4.86, -2.49, 1.69, led);
 
 /* Right-angle BNC adapter on the front RF input */
+
 const scopeBNC = new THREE.Group();
 scopeBNC.position.set(-4.86, -2.49, 0);
 model.add(scopeBNC);
@@ -228,18 +227,22 @@ function network(x, y, w, h) {
 function drawDisplay() {
   const W = displayCanvas.width, H = displayCanvas.height;
   ctx.fillStyle = "#040d17"; ctx.fillRect(0, 0, W, H);
+
   if (selected === null) {
     text("MULTI-CHANNEL PROJECT MONITOR", 32, 45, "25px monospace", muted);
     text("SIMULATED / DEMO", 1110, 45, "24px monospace", orange);
+
     projects.forEach((p, i) => {
       const x = 20 + (i % 2) * 705, y = 73 + Math.floor(i/2) * 373, w = 694, h = 355;
       grid(x, y, w, h); ctx.strokeStyle = "#3e627c"; ctx.lineWidth = 3; ctx.strokeRect(x, y, w, h);
       text(p.channel, x+24, y+38, "21px monospace", muted);
       text(p.url ? "PUBLIC" : "STANDBY", x+w-139, y+38, "20px monospace", p.url ? green : muted);
+
       if (i === 0) waveform(x+30,y+76,w-60,132,0);
       else if (i === 1) network(x+30,y+76,w-60,132);
       else if (i === 2) text("STFT  /  U-NET  /  VOICE ANALYSIS", x+95, y+166, "23px monospace", "#85b8cf");
       else text("PCA + LDA / CLASSIFICATION", x+95, y+166, "24px monospace", "#85b8cf");
+
       text(p.name, x+24, y+272, "bold 30px Arial", white);
       text("SELECT TO EXPLORE  >", x+24, y+316, "21px monospace", orange);
     });
@@ -247,11 +250,21 @@ function drawDisplay() {
     const p = projects[selected]; grid(0,0,W,H);
     ctx.fillStyle = "#0e2637"; ctx.fillRect(22,22,300,71); ctx.strokeStyle = "#49677e"; ctx.strokeRect(22,22,300,71);
     text("<  ALL CHANNELS", 45, 68, "27px monospace", orange);
-    text(p.channel, 1090, 65, "28px monospace", muted);
+
+    /* Right-aligned channel title, with a consistent right margin */
+    ctx.save();
+    ctx.textAlign = "right";
+    text(p.channel, W - 65, 65, "28px monospace", muted);
+    ctx.restore();
+
     line(44,120,1396,120);
     text(p.name, 65, 201, "bold 54px Arial", white);
     text(p.status, 69, 260, "27px monospace", p.url ? green : muted);
-    if (selected < 2) { waveform(70,310,1240,255,selected); if (selected === 1) network(70,340,1240,200); }
+
+    if (selected < 2) {
+      waveform(70,310,1240,255,selected);
+      if (selected === 1) network(70,340,1240,200);
+    }
     else if (selected === 2) {
       text("STFT  |  SPECTROGRAM PREPROCESSING", 100, 370, "29px monospace", orange);
       text("U-NET |  SPECTROGRAM SEGMENTATION", 100, 435, "29px monospace", green);
@@ -262,8 +275,10 @@ function drawDisplay() {
       text("FISHERFACES |  34 FEATURES  |  95.71% ACCURACY", 100, 455, "27px monospace", green);
     }
     else text("NO PUBLIC MEASUREMENTS AVAILABLE", 110, 455, "32px monospace", muted);
+
     line(60,600,1380,600);
     p.description.forEach((s,i) => text(s, 76, 661+i*42, "32px Arial", white));
+
     if (p.url) {
       ctx.fillStyle = "#334d61"; ctx.fillRect(902,715,460,85);
       ctx.strokeStyle = "#b77d55"; ctx.strokeRect(902,715,460,85);
@@ -331,7 +346,6 @@ window.addEventListener("keydown", event => {
    RESPONSIVE CAMERA AND CABLE ANCHOR
    ========================================= */
 
-
 /* BNC RF bulkhead coupler and flexible transmission cable */
 
 const cableJacketMaterial = new THREE.MeshBasicMaterial({ color: 0x82a9cc, transparent: true, opacity: 0.22, depthWrite: false, toneMapped: false });
@@ -359,7 +373,6 @@ function bncCylinder(radius, height, y, material, sides = 32) {
   bncGroup.add(mesh);
   return mesh;
 }
-
 function bncRing(radius, thickness, y, material) {
   const mesh = new THREE.Mesh(new THREE.TorusGeometry(radius, thickness, 8, 32), material);
   mesh.rotation.x = Math.PI / 2;
@@ -407,15 +420,7 @@ window.addEventListener("hands-on-cable-progress", () => {
   needsRender = true;
 });
 
-
-/* Adaptive flexible cable: compact at rest, responsive to instrument rotation */
-
-
-/* Adaptive cable routed outside the analyzer chassis */
-
-
-/* Flexible RF cable routed around the outside of the analyzer */
-
+/* Adaptive flexible RF cable */
 
 function updateFlexibleCable() {
   const rect = viewport.getBoundingClientRect();
@@ -467,12 +472,7 @@ function updateFlexibleCable() {
   const controlY = (bendY - 0.125 * (start.y + end.y)) / 0.75;
 
   /* Exactly one smooth curve between the two connectors */
-  const screenCurve = new THREE.CubicBezierCurve(
-    start,
-    new THREE.Vector2(start.x, controlY),
-    new THREE.Vector2(end.x, controlY),
-    end
-  );
+  const screenCurve = new THREE.CubicBezierCurve(start, new THREE.Vector2(start.x, controlY), new THREE.Vector2(end.x, controlY), end);
 
   /* Convert the same curve into 3D without adding extra bends */
   const cableCurve = new THREE.Curve();
@@ -496,7 +496,6 @@ function updateFlexibleCable() {
   const visibleSegments = Math.floor(64 * THREE.MathUtils.clamp(cableSignalProgress, 0, 1));
   cableLightMesh.geometry.setDrawRange(0, visibleSegments * 8 * 6);
 }
-
 
 const fitCorners = [];
 for (const x of [-5.85, 5.85]) {
@@ -541,7 +540,6 @@ function resize() {
   needsRender = true;
 }
 
-
 const resizeObserver = new ResizeObserver(resize);
 resizeObserver.observe(viewport);
 if ("IntersectionObserver" in window) new IntersectionObserver(entries => { visible = entries[0].isIntersecting; needsRender = true; }, { threshold: 0.01 }).observe(viewport);
@@ -564,6 +562,7 @@ function animate() {
   requestAnimationFrame(animate);
   if (!visible) return;
   const speed = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 0.14;
+
   if (Math.abs(model.rotation.y-targetY)+Math.abs(model.rotation.x-targetX)>0.0004) {
     model.rotation.y = THREE.MathUtils.lerp(model.rotation.y,targetY,speed);
     model.rotation.x = THREE.MathUtils.lerp(model.rotation.x,targetX,speed);
@@ -571,14 +570,15 @@ function animate() {
   }
 
   if (fitCamera(false)) needsRender = true;
-
   if (!needsRender) return;
+
   model.updateMatrixWorld(true);
   updateCableAnchor();
   updateFlexibleCable();
   renderer.render(scene,camera);
   needsRender = false;
 }
+
 resize();
 shell.classList.add("instrument-ready");
 animate();
