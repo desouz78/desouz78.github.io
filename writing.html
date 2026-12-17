@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030916">
+  <meta name="description" content="Luciano Stork reflects on integrated sensing and communication and what wireless networks might learn from their surroundings.">
+  <title>The Second Message of a Signal | Luciano Stork</title>
+  <style>
+    :root { color-scheme: dark; --bg:#030916; --surface:#07101f; --text:#f0f2f7; --muted:#a6b4c8; --accent:#e98a55; --border:rgba(178,199,226,.16); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; }
+    a:focus-visible { outline:2px solid var(--accent); outline-offset:5px; }
+    .topbar { max-width:1240px; width:calc(100% - 64px); margin:18px auto 0; padding:16px; display:flex; align-items:center; justify-content:space-between; gap:20px; border:1px solid var(--border); background:var(--surface); }
+    .brand { display:flex; align-items:center; gap:12px; font-size:.95rem; font-weight:700; text-decoration:none; }
+    .brand img { width:38px; height:38px; object-fit:cover; object-position:center 30%; border:1px solid var(--border); }
+    .back { color:var(--muted); font-size:.85rem; text-decoration:none; font-weight:600; }
+    .back:hover,.brand:hover { color:var(--accent); }
+    main { max-width:760px; width:calc(100% - 48px); margin:0 auto; }
+    .article-header { padding:clamp(60px,9vw,112px) 0 36px; border-bottom:1px solid var(--border); }
+    .kicker { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; text-transform:uppercase; letter-spacing:.13em; font-size:.72rem; color:var(--accent); }
+    h1 { font-size:clamp(2.7rem,6.5vw,4.7rem); line-height:1.02; letter-spacing:-.055em; margin:21px 0 22px; font-weight:700; }
+    .subtitle { font-size:clamp(1.13rem,2.4vw,1.45rem); color:var(--muted); line-height:1.5; margin:0 0 30px; }
+    .byline { display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-size:.83rem; color:var(--muted); }
+    .byline strong { color:var(--text); font-weight:600; }
+    .byline time { color:var(--muted); }
+    .article-body { padding-top:30px; font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.07rem,1.75vw,1.2rem); line-height:1.85; color:#dce3ee; overflow-wrap:break-word; }
+    .article-body p { margin:0 0 1.3em; }
+    .article-body h2 { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:clamp(1.45rem,3vw,1.85rem); color:var(--text); font-weight:650; letter-spacing:-.028em; line-height:1.25; margin:2.2em 0 .8em; }
+    .article-body a { color:#f3af8b; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+    .article-body a:hover { color:#fff; }
+    .article-body blockquote { margin:1.7em 0; padding:.4em 0 .4em 1.1em; border-left:2px solid var(--accent); color:var(--text); font-style:italic; font-size:1.1em; }
+    .article-body blockquote p { margin:0; }
+    .article-end { border-top:1px solid var(--border); margin:60px 0 0; padding:26px 0 56px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; font-size:.85rem; color:var(--muted); }
+    @media(max-width:600px) { .topbar { width:calc(100% - 32px); gap:10px; margin-top:12px; padding:12px; } main { width:calc(100% - 36px); } .back { font-size:.78rem; } .brand { font-size:.85rem; gap:8px; } .brand img { width:32px; height:32px; } .article-header { padding-top:50px; } }
+    @media print { :root { color-scheme:light; } body { background:white; color:black; } .topbar,.article-end { display:none; } main { max-width:none; width:auto; margin:0; } .article-header { padding-top:0; } .article-body,.article-body h2,.article-body blockquote,.subtitle,.byline,.byline strong,.byline time { color:black; } .article-body a,.kicker { color:#333; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><img src="./assets/TeacherFellowLucianoDeSouza.JPG" alt="">Luciano Stork</a>
+    <a class="back" href="./#writing">← Back to portfolio</a>
+  </header>
+  <main>
+    <article aria-labelledby="article-title">
+      <header class="article-header">
+        <div class="kicker">Writing / Research perspective</div>
+        <h1 id="article-title">The Second Message of a Signal</h1>
+        <p class="subtitle">What can we discover about the world through a technology designed to connect people?</p>
+        <div class="byline"><strong>Luciano Stork</strong><span aria-hidden="true">·</span><time datetime="2026-12">December 2026</time><span aria-hidden="true">·</span><span>10 min read</span></div>
+      </header>
+      <div class="article-body">
+      <p>Imagine a summer afternoon. You are in a swimming pool, enjoying the warm weather, with some pleasant music playing in the background, a cold beer nearby, and no desire to think about next week's commitments. There is a gentle breeze. It seems like a good moment to close your eyes and relax.</p>
+      <p>Interestingly, even without seeing, you can still perceive what is happening around you. The breeze, the sound, the surroundings. For example, if someone enters the pool, small waves will eventually reach your body. Depending on the intensity and direction of those waves, you might even be able to distinguish someone diving into the pool from someone who simply decided to move through the water.</p>
+      <p>Nobody had to tell you that something had happened. The water itself brought you that information.</p>
+      <p>Something similar happens with the electromagnetic signals we use every day to communicate. When an antenna transmits information to your phone, the signal interacts with the environment along the way. Part of it may reflect off buildings, while another part may encounter obstacles or undergo changes caused by the movement of people and vehicles.</p>
+      <p>If we could observe these waves, we would probably find a city much busier than the one we see. Every car passing down the street, every person walking, and every object intercepting a signal could leave some evidence of its presence.</p>
+      <p>For decades, telecommunications engineers have devoted their efforts to understanding how to mitigate these effects, primarily to ensure that information reaches its destination correctly. After all, when we send a message, we are not particularly interested in the obstacles the signal encountered along the way.</p>
+      <p>But what if we were?</p>
+      <h2>When Communicating Also Means Sensing</h2>
+      <p>The possibility of extracting information about the environment from communication signals is one of the foundations of <em>Integrated Sensing and Communication</em> (ISAC), a research area for next-generation networks that seeks to integrate communication and sensing functions into wireless systems.</p>
+      <p>In 2022, Fan Liu and his colleagues discussed this perspective in their article <a href="https://doi.org/10.1109/JSAC.2022.3156632" target="_blank" rel="noopener noreferrer"><em>Integrated Sensing and Communications: Toward Dual-Functional Wireless Networks for 6G and Beyond</em></a>, published in the <em>IEEE Journal on Selected Areas in Communications</em>. The idea is to explore radio resources and infrastructure to enable future networks not only to carry information but also to learn about the space in which they operate.</p>
+      <p>One particularly interesting application involves drone detection.</p>
+      <p>Imagine a city that needs to monitor aerial vehicles flying at low altitudes. Installing dedicated radars across different regions could require considerable investment, as well as potential authorizations that may take longer than one would like. However, much of that city probably already has telecommunications infrastructure distributed across streets, buildings, and other strategic locations.</p>
+      <p>What if part of that infrastructure could also help detect and locate objects in the airspace?</p>
+      <p>This possibility raises interest in security, surveillance, and air traffic management applications. Naturally, there are challenges: a relatively small drone may produce a much weaker reflection than a nearby building. On top of that, distinguishing the object of interest from everything else interacting with the signal is not a trivial task.</p>
+      <p>And this is one of the problems that particularly interests me as a researcher. Through studying wave propagation and UAV sensing, I have come to appreciate how much the geometry of the environment and propagation conditions can influence what a network is able to detect.</p>
+      <p>However, there is a question that I find equally interesting and that goes beyond finding objects: what else could we do with this information?</p>
+      <h2>An Invention That Didn't Know Everything It Could Do</h2>
+      <p>In 1945, Percy Spencer was working with magnetrons used in radar systems when observations of the heating effect of microwaves contributed to an invention that is probably sitting in your kitchen and saves you a fair amount of time when preparing meals. The story, documented by the <a href="https://www.si.edu/collections/snapshot/microwave-oven" target="_blank" rel="noopener noreferrer">Smithsonian Institution</a>, is a curious example of how a physical property can find an application quite different from the one that originally motivated its technological development.</p>
+      <p>Something similar happened in medicine with ultrasound imaging. Ultrasonic instruments used to inspect industrial materials contributed to the development of equipment capable of examining the inside of the human body. In 1958, Ian Donald, John MacVicar, and Thomas Brown published <a href="https://doi.org/10.1016/S0140-6736%2858%2991905-6" target="_blank" rel="noopener noreferrer"><em>Investigation of Abdominal Masses by Pulsed Ultrasound</em></a> in <em>The Lancet</em>, one of the pioneering studies in this transformation.</p>
+      <p>It is curious to think that a technology associated with identifying imperfections in metal structures would, years later, help parents see their children before they were even born.</p>
+      <p>In telecommunications, we find an equally fascinating story.</p>
+      <p>In 2019, Nathaniel Lindsey, T. Craig Dawe, and Jonathan Ajo-Franklin published the study <a href="https://doi.org/10.1126/science.aay5881" target="_blank" rel="noopener noreferrer"><em>Illuminating Seafloor Faults and Ocean Dynamics with Dark Fiber Distributed Acoustic Sensing</em></a> in <em>Science</em>.</p>
+      <p>During a maintenance period for an underwater communication system, the researchers used approximately 20 kilometers of inactive submarine optical fiber, connected to specialized equipment, to record vibrations along the ocean floor. The experiment allowed them to observe seismic activity and phenomena related to ocean dynamics. In other words, a cable intended to carry information became an instrument for studying earthquakes.</p>
+      <p>What catches my attention in these cases is that the physical properties responsible for these new applications were already there. What changed was the question someone decided to ask about them.</p>
+      <p>In wireless communications, perhaps we still have many questions of this kind to ask.</p>
+      <h2>When Rain Is No Longer Just a Problem</h2>
+      <p>If you have ever experienced problems with a satellite connection during a storm, you are probably familiar with one of the effects that atmospheric conditions can have on certain electromagnetic signals.</p>
+      <p>For an engineer responsible for keeping a communication link operational, rain-induced attenuation is a challenge to account for. For a meteorologist, however, that same attenuation may represent valuable information.</p>
+      <p>In 2006, Hagit Messer, Artem Zinevich, and Pinhas Alpert explored precisely this possibility. In their article <a href="https://doi.org/10.1126/science.1120034" target="_blank" rel="noopener noreferrer"><em>Environmental Monitoring by Wireless Communication Networks</em></a>, published in <em>Science</em>, the researchers demonstrated that measurements from commercial microwave links could be used to estimate rainfall intensity.</p>
+      <p>We are not talking about installing a rain gauge at every antenna. We are talking about interpreting changes in signals that were already part of a communication infrastructure.</p>
+      <p>This example makes me question the way we classify certain information: rain does not change its physical properties depending on who is observing the signal. What represents a loss for a communication system may represent a measurement for a meteorological system.</p>
+      <p>What if the network itself could use this knowledge to better deal with the conditions affecting its operation?</p>
+      <p>Imagine, for example, a car connected to a wireless network while traveling down a busy road. A truck approaches and, for a few moments, blocks an important propagation path between the vehicle and the antenna serving it.</p>
+      <p>Conventionally, the network might identify a degradation in the connection and react to it. But if it could sense the approaching obstacle, it might be able to find an alternative before the problem even occurred.</p>
+      <p>This possibility was investigated by Umut Demirhan and Ahmed Alkhateeb in their article <a href="https://ieeexplore.ieee.org/document/9838438/" target="_blank" rel="noopener noreferrer"><em>Radar Aided Proactive Blockage Prediction in Real-World Millimeter Wave Systems</em></a>, presented at the IEEE International Conference on Communications in 2022. Using information obtained from radar sensors, the researchers investigated how to anticipate blockages in millimeter-wave communication links.</p>
+      <p>In this case, the purpose of detecting a vehicle is not to monitor traffic or track its trajectory. The interest lies in preventing its presence from disrupting communication.</p>
+      <p>Information about the environment, therefore, begins to serve a purpose for the very infrastructure observing it.</p>
+      <p>But why stop there?</p>
+      <h2>A City That Changes Every Hour</h2>
+      <p>Imagine a mobile network operator responsible for serving millions of subscribers across a large city.</p>
+      <p>On a Sunday afternoon, thousands of people begin arriving at a stadium. A few hours later, they spread across streets, restaurants, transit stations, and residential neighborhoods. The infrastructure remains roughly in the same place, but the distribution of people and their communication needs are constantly changing.</p>
+      <p>Something similar happens during festivals, public demonstrations, and even lunchtime in a commercial district.</p>
+      <p>A supermarket manager, upon noticing dozens of customers entering the store, may decide to open additional checkout lanes before long lines begin to form. The manager does not know exactly how many people will buy something, but has information that helps them prepare.</p>
+      <p>Could a communication network make better use of its knowledge of the physical environment in a similar way?</p>
+      <p>Network operators already use traffic measurements and predictions to distribute resources. Xinyu Wang and his colleagues, for example, investigated strategies for reducing energy consumption based on user traffic prediction in <a href="https://doi.org/10.1109/TGCN.2023.3324486" target="_blank" rel="noopener noreferrer"><em>A Base Station Sleeping Strategy in Heterogeneous Cellular Networks Based on User Traffic Prediction</em></a>, published in 2024 in the <em>IEEE Transactions on Green Communications and Networking</em>.</p>
+      <p>What I find interesting is the possibility of complementing these strategies with spatial information obtained through sensing: rather than knowing only the recorded demand, a network could explore how people are distributed, which directions they are moving in, and how the physical conditions of the environment are changing.</p>
+      <p>This information, in turn, does not automatically reveal how many subscribers will use their phones or how much traffic they will generate. However, combined with the data the network already has, it could help anticipate capacity requirements, distribute processing resources, and better direct the transmitted energy.</p>
+      <p>In certain situations, this would mean preparing an area to accommodate more users. In others, it could mean reducing the activity of equipment whose capacity is not being fully utilized.</p>
+      <p>It would also be unnecessary to know the identity of every individual to explore this possibility. Aggregated information about occupancy and movement could be sufficient for some of these decisions while better preserving individual privacy.</p>
+      <p>The challenge, in my opinion, is to discover which pieces of environmental information provide enough value to justify the resources required to obtain them. After all, it would not make much sense to invest in sophisticated sensing infrastructure if the cost of obtaining information exceeded the benefits it provided.</p>
+      <h2>A Lesson I Learned Before Studying Telecommunications</h2>
+      <p>During my childhood, whenever I left the living room and forgot to turn off the light, my father would ask me the same question:</p>
+      <blockquote><p>"I'm not a shareholder in the electric company. Why is the living room light still on if you're not there anymore?"</p></blockquote>
+      <p>At the time, I was probably more concerned with turning off the light and going back to my bedroom than discussing energy efficiency.</p>
+      <p>Years later, while studying communication systems, I realize there is something interesting about that question. My father was not concerned about the light bulb's ability to illuminate the room. It was performing its function perfectly. The problem was continuing to use that resource when the circumstances that justified its use had changed.</p>
+      <p>A cellular network is considerably more complex than a light bulb. It needs to maintain coverage, availability, and quality of service, even when only a few users are connected. But when we consider thousands of base stations operating continuously, small improvements in resource utilization can become economically significant.</p>
+      <p>That is why I believe one of the most interesting perspectives of ISAC may lie beyond the applications that initially spark our curiosity.</p>
+      <p>We started by thinking about how communication networks could be used to detect drones, vehicles, and other objects. Then we realized that this same information could help the network decide how to organize its own operation.</p>
+      <p>For decades, we have developed increasingly sophisticated technologies to transmit information through the environment. Perhaps now is the time to make better use of the information the environment gives us in return.</p>
+      <p>A signal can carry two messages: the one someone decided to transmit and the one the world left imprinted along its path.</p>
+      <p>We have learned a great deal about how to recover the first. As for the second, perhaps we will find in it a good reason not to leave so many lights on in empty rooms.</p>
+      </div>
+    </article>
+    <footer class="article-end"><span>Luciano Stork | Research Portfolio</span><a class="back" href="./#writing">← Back to portfolio</a></footer>
+  </main>
+</body>
+</html>
