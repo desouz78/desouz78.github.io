@@ -504,6 +504,7 @@
     </style>
   <link rel="stylesheet" href="./css/about.css?v=18">
   <link rel="stylesheet" href="./css/hands-on.css?v=13">
+  <link rel="stylesheet" href="./css/mobile.css?v=1">
 </head>
 
 <body id="top">
@@ -698,8 +699,12 @@
        THREE.JS ANTENNA MODULE
        ========================================= -->
 
-  <script type="module" src="./js/antenna.js?v=22"></script>
-  <script type="module" src="./js/instrument.js?v=22"></script>
+  <script type="module">
+    if (window.matchMedia("(min-width: 981px)").matches) {
+      import("./js/antenna.js?v=22");
+      import("./js/instrument.js?v=22");
+    }
+  </script>
   <script src="./js/about.js?v=42"></script>
   <script src="./js/navigation.js?v=4"></script>
 

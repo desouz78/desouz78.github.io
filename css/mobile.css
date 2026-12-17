@@ -1,0 +1,121 @@
+@media (max-width: 980px) {
+
+  /* Disable decorative 3D elements */
+  .hero-radiation,
+  .hero-visual,
+  .transmission-cable,
+  #cable-start-anchor,
+  .instrument-stage,
+  .instrument-ready .instrument-stage {
+    display: none;
+  }
+
+  /* Homepage */
+  .hero {
+    min-height: auto;
+    display: block;
+    padding: 48px 0 24px;
+  }
+
+  .hero-text {
+    padding: 0;
+    border: none;
+    background: none;
+  }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .academic-strip {
+    margin-bottom: 24px;
+  }
+
+  /* About */
+  .about-story {
+    margin: 32px auto 0;
+    padding: 24px 0;
+  }
+
+  .about-chapter {
+    margin-bottom: 48px;
+  }
+
+  .about-photo,
+  .about-academic-photo {
+    width: min(100%, 320px);
+    max-width: 320px;
+  }
+
+  /* Project cards */
+  main.container .hands-on-section {
+    margin: 24px auto;
+    padding: 24px 0;
+  }
+
+  .hands-on-heading {
+    padding: 0;
+    margin-bottom: 24px;
+  }
+
+  .scope-shell,
+  .scope-shell.instrument-ready,
+  .scope-display,
+  .scope-screen-grid {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+  }
+
+  .scope-shell::before,
+  .scope-brandbar,
+  .scope-controls,
+  .scope-connector-bar,
+  .scope-display-bar,
+  .scope-trace,
+  .scope-placeholder {
+    display: none;
+  }
+
+  .scope-body,
+  .instrument-ready .scope-body {
+    display: block;
+  }
+
+  .scope-screen-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .scope-channel {
+    min-height: auto;
+    padding: 20px;
+    gap: 18px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .scope-channel-header {
+    font-size: 0.68rem;
+  }
+
+  .scope-channel-footer strong {
+    font-size: 1.1rem;
+  }
+
+  .scope-channel-footer a {
+    font-size: 0.9rem;
+    padding: 8px 0;
+  }
+
+  /* Writing */
+  .writing-section {
+    margin: 24px 0 48px;
+  }
+
+}
