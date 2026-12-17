@@ -1,4 +1,3 @@
-
 /* =========================================
    NAVIGATION
    ========================================= */
@@ -6,9 +5,11 @@
 const homeLink = document.querySelector('.nav-links a[href="#top"]');
 const aboutLink = document.querySelector('.nav-links a[href="#about"]');
 const handsOnLink = document.querySelector('.nav-links a[href="#hands-on"]');
+const writingLink = document.querySelector('.nav-links a[href="#writing"]');
 
 const aboutSection = document.getElementById("about");
 const handsOnSection = document.getElementById("hands-on");
+const writingSection = document.getElementById("writing");
 
 document.querySelectorAll('a[href="#top"]').forEach(link => {
   link.addEventListener("click", event => {
@@ -25,12 +26,21 @@ document.querySelectorAll('a[href="#top"]').forEach(link => {
 function updateActiveNavigation() {
   const aboutTop = aboutSection?.getBoundingClientRect().top ?? Infinity;
   const handsOnTop = handsOnSection?.getBoundingClientRect().top ?? Infinity;
+  const writingTop = writingSection?.getBoundingClientRect().top ?? Infinity;
   const threshold = 150;
   const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
 
-  const active = handsOnTop <= threshold || (atBottom && handsOnTop < window.innerHeight) ? "hands-on" : aboutTop <= threshold ? "about" : "home";
+  let active = "home";
 
-  const links = { home: homeLink, about: aboutLink, "hands-on": handsOnLink };
+  if (writingTop <= threshold || (atBottom && writingTop < window.innerHeight)) {
+    active = "writing";
+  } else if (handsOnTop <= threshold) {
+    active = "hands-on";
+  } else if (aboutTop <= threshold) {
+    active = "about";
+  }
+
+  const links = { home: homeLink, about: aboutLink, "hands-on": handsOnLink, writing: writingLink };
 
   Object.entries(links).forEach(([name, link]) => {
     if (!link) return;
