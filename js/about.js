@@ -1,13 +1,12 @@
-
 /* =========================================
    ABOUT ME - LIVE IDENTITY TIMER
    ========================================= */
 
-// July 25, 2001, approximately 10:00 PM (UTC-3).
-const birthYear = 2001;
+// Beginning of engineering education: March 2020.
+const startYear = 2020;
 
-function birthdayIn(year) {
-  return new Date(`${year}-07-25T22:00:00-03:00`);
+function anniversaryIn(year) {
+  return new Date(`${year}-03-01T00:00:00-03:00`);
 }
 
 const timerElements = {
@@ -21,15 +20,15 @@ const timerElements = {
 function updateIdentityTimer() {
   const now = new Date();
 
-  let years = now.getUTCFullYear() - birthYear;
-  let lastBirthday = birthdayIn(birthYear + years);
+  let years = now.getUTCFullYear() - startYear;
+  let lastAnniversary = anniversaryIn(startYear + years);
 
-  if (now < lastBirthday) {
+  if (now < lastAnniversary) {
     years--;
-    lastBirthday = birthdayIn(birthYear + years);
+    lastAnniversary = anniversaryIn(startYear + years);
   }
 
-  let remaining = Math.floor((now - lastBirthday) / 1000);
+  let remaining = Math.floor((now - lastAnniversary) / 1000);
 
   const days = Math.floor(remaining / 86400);
   remaining %= 86400;
@@ -40,13 +39,7 @@ function updateIdentityTimer() {
   const minutes = Math.floor(remaining / 60);
   const seconds = remaining % 60;
 
-  const values = {
-    years: years,
-    days: days,
-    hours: hours,
-    minutes: minutes,
-    seconds: seconds
-  };
+  const values = { years, days, hours, minutes, seconds };
 
   for (const [unit, element] of Object.entries(timerElements)) {
     if (!element) continue;
@@ -58,8 +51,6 @@ if (Object.values(timerElements).every(Boolean)) {
   updateIdentityTimer();
   setInterval(updateIdentityTimer, 1000);
 }
-
-
 
 /* =========================================
    CONTINUOUS TRANSMISSION CABLE
